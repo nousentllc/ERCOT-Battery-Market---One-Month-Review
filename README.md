@@ -1,14 +1,3 @@
-Here is a complete **GitHub Repository Description** and **README.md** template, tailored to the forensic and technical nature of your report.
-
-### **Repository Short Description**
-
-> **Forensic analysis of ERCOT price formation during the Jan 2026 "Fern" stress event. Investigates structural scarcity migration from energy adders to ancillary service tails under Real-Time Co-optimization (RTC+B), utilizing stack geometry () and feasibility constraint modeling.**
-
----
-
-### **README.md**
-
-```markdown
 # ERCOT Beyond the Adder: A Forensic Analysis of Price Formation
 
 **Status:** Public Release (v1.0)  
@@ -27,26 +16,11 @@ The project provides a forensic reconstruction of market outcomes during the **W
 2.  **Stack Geometry ($H_k$):** The root cause of "paper length" vs. "real-time scarcity" was **supply stack convexity**. Our analysis of Day-Ahead awards shows the Herfindahl-Hirschman Index ($H_k$) for marginal blocks spiked ($>0.4$), creating a brittle supply curve sensitive to minor feasibility shocks.
 3.  **Feasibility as Scarcity:** We introduce the **Participation Exhaustion** proxy, distinguishing between strategic withholding and physical depletion. The data suggests that **Feasibility Truncation** (running out of duration) was the binding constraint for the storage fleet.
 
-## 📂 Repository Structure
+## Repository structure
 
-```text
-.
-├── data/
-│   ├── raw/                  # (Gitignored) Place settlement extracts here
-│   ├── processed/            # Normalized 5-min SCED and Hourly DAM panels
-│   └── schema/               # Data dictionaries for NP6-332 and NP4-19
-├── notebooks/
-│   ├── 01_fern_protocol.ipynb    # Price-Blind Event Selection (Load/Temp triggers)
-│   ├── 02_stack_geometry.ipynb   # DA Convexity & Herfindahl ($H_k$) calculation
-│   └── 03_scarcity_migration.ipynb # Hydraulic Model & KKT Dual Analysis
-├── src/
-│   ├── geometry_metrics.py   # Functions for Convexity and Dispersion
-│   └── feasibility_proxy.py  # Logic for Re-Entry CDF and Withholding tests
-├── figures/                  # TikZ and Plotly exports used in the PDF
-└── reports/
-    └── ERCOT_Beyond_The_Adder.pdf  # The Final Technical Report
-
-```
+- [Notebooks](notebooks/) contains the Fern selection, stack geometry, and scarcity migration analyses.
+- [Source](src/) contains the geometry and feasibility functions.
+- [Report source](ERCOT_Beyond_The_Adder.tex), the [TikZ assets](tikz/), and the tracked summary CSVs contain the archived analysis materials.
 
 ## 🛠️ Methodology & Replication
 
@@ -58,28 +32,32 @@ To avoid circular reasoning, this analysis defines the stress window using **Pri
 * **Weather Trigger:** Temperature deviations .
 * *Note: Intervals are selected BEFORE analyzing price outcomes.*
 
-### 2. Traceability Rule
+### 2. Input data
 
-All metrics are derived exclusively from **Settlement-Grade Artifacts**:
+The notebooks use normalized historical inputs. Place your archived extracts in the paths below before executing the notebooks. The archived summary CSVs in the repository root are derived outputs. In particular, hourly VWAP and total MW are insufficient to reconstruct individual award-block shares for the HHI calculation.
 
-* `NP6-332-CD`: Real-Time MCPC and LMP.
-* `NP4-19-CD`: Day-Ahead Ancillary Service Awards.
+| Notebook | Expected input relative to the repository root | Required CSV columns |
+| --- | --- | --- |
+| Fern protocol | `data/raw/ercot_load_2026.csv` | `Time`, `SystemLoad` |
+| Fern protocol | `data/raw/weather_zones_2026.csv` | `Time`, `LZ_NORTH_Temp` |
+| Stack geometry | `data/processed/damasagg_2026_jan.csv` | `DeliveryDate`, `HourEnding`, `AncillaryType`, `AwardedMW` |
+| Stack geometry | `data/processed/dam_clearing_prices.csv` | `DeliveryDate`, `HourEnding`, `ClearingPrice` |
+| Scarcity migration | `data/processed/rtm_spp_components.csv` | `Time`, `LMP`, `RTRDPA`, `MCPC_ECRS` |
 
-### 3. Running the Analysis
+Use compatible timestamps across the load and weather files. Use the study's ECRS award blocks labeled `ECRS` in the normalized award table. Supply one matching ECRS clearing-price row per delivery date and hour. The Fern notebook's `68000` MW threshold is a placeholder. Set it to the seasonal Q90 used in the analysis when replaying the historical selection.
 
-The core analysis relies on Python 3.10+.
+[ERCOT Market Information](https://www.ercot.com/mktinfo/index.html) links to historical market prices, capacity clearing prices, and the public data portal. The [NP4-19-CD product](https://www.ercot.com/mp/data-products/data-product-details?id=NP4-19-CD) is an aggregated DAM ancillary **offer curve**. Use archived award-block observations for `AwardedMW`.
 
-```bash
-# Clone the repo
-git clone [https://github.com/your-org/ercot-beyond-adder.git](https://github.com/your-org/ercot-beyond-adder.git)
+### 3. Run the notebooks
 
-# Install dependencies
-pip install -r requirements.txt
+From a clone of [this repository](https://github.com/nousentllc/ERCOT-Battery-Market---One-Month-Review), run the following with Python 3.10 or later.
 
-# Run the Geometry diagnostic
-python src/geometry_metrics.py --window "2026-01-20_to_2026-02-05"
-
+```sh
+python3 -m pip install -r requirements.txt jupyterlab
+jupyter lab
 ```
+
+Open one of the notebooks under `notebooks/` and run its cells in order. The documented paths work when the kernel starts in either the repository root or the notebook directory. A historical replay requires the normalized inputs listed above.
 
 ## 📊 Visualizations
 
@@ -98,7 +76,3 @@ If you use this code or the "Stack Geometry" framework in your research, please 
 ## ⚠️ Disclaimer
 
 This analysis is based on public ERCOT market data and derived metrics. It does not constitute investment advice. "Fern" is a stress event designation used for analytical isolation; specific dates and outcomes are historical to the 2026 operating year. The authors are not affiliated with the Electric Reliability Council of Texas.
-
-```
-
-```
