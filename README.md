@@ -1,5 +1,12 @@
 # ERCOT Beyond the Adder: A Forensic Analysis of Price Formation
 
+## Manuscripts and preservation · December 13, 2026
+
+[Manuscript and PDF catalog](docs/ARTIFACT_CATALOG.md) · [File identities and compilation gaps](docs/artifact-manifest-2026-12-13.json).
+
+Compiled from the unchanged public TeX: [PDF](<ERCOT_Beyond_The_Adder.pdf>). [Compilation receipt](docs/compilation-2026-12-13.json). This is an archived rendering of the source, with no new scientific or journal-readiness claim.
+
+
 **Status:** Public Release (v1.0)  
 **Event Window:** January 2026 ("Fern" Stress Event)  
 **Focus:** Real-Time Co-optimization (RTC+B), Battery Feasibility, and Scarcity Migration

@@ -1,0 +1,31 @@
+{
+  "kind": "compiled_unchanged_public_source",
+  "source_path": "ERCOT_Beyond_The_Adder.tex",
+  "source_commit": "9c56bbfc951d329edffad99507c6396fd0884a1a",
+  "source_git_blob_sha1": "2c40d99db739958496aa55fa5310ed6a9ff23114",
+  "compiler": "pdfTeX 3.141592653-2.6-1.40.26, TeX Live 2025/dev/Debian",
+  "source_modified": false,
+  "pages": 209,
+  "first_last_page_rendered": true,
+  "extracted_text_characters": 470987,
+  "scope": "Compilation and byte preservation only; no scientific, citation, or journal-readiness validation.",
+  "bytes": 1325366,
+  "sha256": "52e4fd6d7ee9a5b1e2f56e41c1cf25c5b011372b05d3e2b2b946e78deadcc4c0",
+  "git_blob_sha1": "c60132b9a106f908b16311e244308b1dbbf2383c",
+  "command": [
+    "latexmk",
+    "-g",
+    "-norc",
+    "-pdf",
+    "-interaction=nonstopmode",
+    "-halt-on-error",
+    "-file-line-error",
+    "-outdir=/tmp/reconcile-energy/public/ERCOT-Battery-Market---One-Month-Review/build-0759bf5c",
+    "-e",
+    "$pdflatex = 'pdflatex -no-shell-escape %O %S';",
+    "ERCOT_Beyond_The_Adder.tex"
+  ],
+  "exit_code": 0,
+  "undefined_reference_warning": false,
+  "environment_note": "Used existing installed TeX files with a task-local complete font map; no source edits."
+}

@@ -1,0 +1,93 @@
+{
+  "schema": "nous.energy.artifact-catalog.v1",
+  "as_of": "2026-12-13 America/Detroit",
+  "repository": "nousentllc/ERCOT-Battery-Market---One-Month-Review",
+  "default_branch_commit_before_reconciliation": "9c56bbfc951d329edffad99507c6396fd0884a1a",
+  "scope": "PDF, TeX, DOC/DOCX and bibliography inventory; explicitly named branch variants. Not a whole-repository mirror or proof replay.",
+  "main_artifacts": [
+    {
+      "path": "ERCOT_Beyond_The_Adder.tex",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2c40d99db739958496aa55fa5310ed6a9ff23114",
+      "size": 509555,
+      "url": "https://api.github.com/repos/nousentllc/ERCOT-Battery-Market---One-Month-Review/git/blobs/2c40d99db739958496aa55fa5310ed6a9ff23114",
+      "ref": "9c56bbfc951d329edffad99507c6396fd0884a1a",
+      "branch": "main"
+    },
+    {
+      "path": "fern_mcpc_tails_snippet.tex",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d443d330c598288ec948dccb119e6e36e4ff843d",
+      "size": 2461,
+      "url": "https://api.github.com/repos/nousentllc/ERCOT-Battery-Market---One-Month-Review/git/blobs/d443d330c598288ec948dccb119e6e36e4ff843d",
+      "ref": "9c56bbfc951d329edffad99507c6396fd0884a1a",
+      "branch": "main"
+    },
+    {
+      "path": "tikz/fig_price_blind_packet.tex",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "731a84ca0bb735829d5225c7066e9d71fa7aac2e",
+      "size": 1700,
+      "url": "https://api.github.com/repos/nousentllc/ERCOT-Battery-Market---One-Month-Review/git/blobs/731a84ca0bb735829d5225c7066e9d71fa7aac2e",
+      "ref": "9c56bbfc951d329edffad99507c6396fd0884a1a",
+      "branch": "main"
+    },
+    {
+      "path": "tikz/fig_price_formation_stack.tex",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "26bbcd4e0256c90fef91640cb34596fbca7b7637",
+      "size": 2450,
+      "url": "https://api.github.com/repos/nousentllc/ERCOT-Battery-Market---One-Month-Review/git/blobs/26bbcd4e0256c90fef91640cb34596fbca7b7637",
+      "ref": "9c56bbfc951d329edffad99507c6396fd0884a1a",
+      "branch": "main"
+    },
+    {
+      "path": "tikz/fig_stack_geometry.tex",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9d464ecf37828d6ff5efbc09eac258601a640409",
+      "size": 5351,
+      "url": "https://api.github.com/repos/nousentllc/ERCOT-Battery-Market---One-Month-Review/git/blobs/9d464ecf37828d6ff5efbc09eac258601a640409",
+      "ref": "9c56bbfc951d329edffad99507c6396fd0884a1a",
+      "branch": "main"
+    },
+    {
+      "path": "tikz/figures_adversarial.tex",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "58c48811cd58a42ecf68b4cca375ce379f92d867",
+      "size": 8205,
+      "url": "https://api.github.com/repos/nousentllc/ERCOT-Battery-Market---One-Month-Review/git/blobs/58c48811cd58a42ecf68b4cca375ce379f92d867",
+      "ref": "9c56bbfc951d329edffad99507c6396fd0884a1a",
+      "branch": "main"
+    }
+  ],
+  "additional_unique_branch_artifacts": [],
+  "new_preserved_artifacts": [
+    {
+      "path": "ERCOT_Beyond_The_Adder.pdf",
+      "local_path": "/tmp/reconcile-energy/changes/ERCOT-Battery-Market---One-Month-Review/ERCOT_Beyond_The_Adder.pdf",
+      "bytes": 1325366,
+      "sha256": "52e4fd6d7ee9a5b1e2f56e41c1cf25c5b011372b05d3e2b2b946e78deadcc4c0",
+      "git_blob_sha1": "c60132b9a106f908b16311e244308b1dbbf2383c",
+      "provenance": {
+        "kind": "compiled_unchanged_public_source",
+        "source_path": "ERCOT_Beyond_The_Adder.tex",
+        "source_commit": "9c56bbfc951d329edffad99507c6396fd0884a1a",
+        "source_git_blob_sha1": "2c40d99db739958496aa55fa5310ed6a9ff23114",
+        "compiler": "pdfTeX 3.141592653-2.6-1.40.26, TeX Live 2025/dev/Debian",
+        "source_modified": false,
+        "pages": 209,
+        "first_last_page_rendered": true,
+        "extracted_text_characters": 470987,
+        "scope": "Compilation and byte preservation only; no scientific, citation, or journal-readiness validation."
+      }
+    }
+  ],
+  "compilation_gaps": [],
+  "historical_rule": "Preservation is not endorsement or supersession. Private drafts retain their original privacy."
+}
