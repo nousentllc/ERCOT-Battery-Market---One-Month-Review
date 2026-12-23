@@ -1,5 +1,33 @@
 # ERCOT Beyond the Adder: A Forensic Analysis of Price Formation
 
+## Research guide
+
+Reviewed 23 December 2026 · [Source revision ec7e29acd](https://github.com/nousentllc/ERCOT-Battery-Market---One-Month-Review/tree/ec7e29acd48736ac3a05ba4df98b2feca205ccbd)
+
+### Manuscript and publication
+
+[ERCOT Beyond the Adder · v1.0](ERCOT_Beyond_The_Adder.pdf) · [TeX](ERCOT_Beyond_The_Adder.tex). The [build receipt](docs/compilation-2026-12-13.json) documents the archived rendering.
+
+### Findings and implications
+
+In the winter event window, compressed real-time energy adders coexisted with high ancillary service prices. Monitoring the adder alone missed part of the scarcity signal.
+
+### Verification and Lean coverage
+
+The event study compares awards, price tails and proxies for storage feasibility. This repository contains no Lean proof files.
+
+### Negative results and counterexamples
+
+The observed prices alone cannot identify depletion as the unique cause or establish withholding.
+
+### Open questions
+
+Does the pattern persist outside the event in matched hours with similar load and reserve needs?
+
+### Versions and reproduction
+
+Reconcile the [window summary](DAMASAGG_wave1_window_summary.csv) with the hourly awards before comparing product tails. [Source inventory](docs/ARTIFACT_CATALOG.md)
+
 ## Manuscripts and preservation · December 13, 2026
 
 [Manuscript and PDF catalog](docs/ARTIFACT_CATALOG.md) · [File identities and compilation gaps](docs/artifact-manifest-2026-12-13.json).
@@ -19,8 +47,8 @@ The project provides a forensic reconstruction of market outcomes during the **W
 
 ## 🔑 Key Findings
 
-1.  **Scarcity Migration:** During the Fern event, energy-side scarcity adders ($a^{RT}$) remained compressed, while AS prices (ECRS, Reg-Up) exhibited extreme tail behavior. This confirms the **KKT prediction** that binding State-of-Charge (SoC) constraints isolate the AS market from the energy market.
-2.  **Stack Geometry ($H_k$):** The root cause of "paper length" vs. "real-time scarcity" was **supply stack convexity**. Our analysis of Day-Ahead awards shows the Herfindahl-Hirschman Index ($H_k$) for marginal blocks spiked ($>0.4$), creating a brittle supply curve sensitive to minor feasibility shocks.
+1.  **Scarcity Migration:** During the Fern event, energy-side scarcity adders ($a^{RT}$) remained compressed, while AS prices (ECRS, Reg-Up) exhibited extreme tail behavior. This is consistent with the **KKT prediction** that binding State-of-Charge (SoC) constraints isolate the AS market from the energy market.
+2.  **Stack Geometry ($H_k$):** One proposed explanation for the gap between scheduled supply and real-time scarcity is **supply stack convexity**. Our analysis of Day-Ahead awards shows the Herfindahl-Hirschman Index ($H_k$) for marginal blocks spiked ($>0.4$), creating a brittle supply curve sensitive to minor feasibility shocks.
 3.  **Feasibility as Scarcity:** We introduce the **Participation Exhaustion** proxy, distinguishing between strategic withholding and physical depletion. The data suggests that **Feasibility Truncation** (running out of duration) was the binding constraint for the storage fleet.
 
 ## Repository structure
